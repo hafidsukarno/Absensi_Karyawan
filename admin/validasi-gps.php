@@ -710,8 +710,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_gps'])) {
                     </div>
                     
                     <div class="maps-preview">
-                        <img src="https://maps.googleapis.com/maps/api/staticmap?center=-7.8568230,113.30494910&zoom=17&size=600x300&markers=color:red%7C-7.8568230,113.30494910&key=AIzaSyC3D3MlBvtxgQetO7rVf7fBx6Q2Y7Ht7Jk" 
-                             alt="Contoh Google Maps" class="img-fluid">
+                        <div id="previewMap" style="width:100%;height:300px;"></div>
+                        <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            var pm = L.map('previewMap', {zoomControl:false, dragging:false, scrollWheelZoom:false}).setView([-7.8568230, 113.30494910], 17);
+                            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OpenStreetMap'}).addTo(pm);
+                            L.marker([-7.8568230, 113.30494910]).addTo(pm);
+                        });
+                        </script>
                         <div class="p-2 bg-light text-center">
                             <small class="text-muted">Contoh: Koordinat akan muncul di bagian bawah seperti ini</small>
                         </div>

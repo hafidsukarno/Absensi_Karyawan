@@ -5,6 +5,10 @@ ini_set('session.gc_maxlifetime', 2592000);
 
 session_start();
 
+// Load environment variables
+require_once __DIR__ . '/env.php';
+loadEnv();
+
 // Cek remember me cookie untuk auto-login
 if (!isset($_SESSION['user_id']) && isset($_COOKIE['remember_me'])) {
     $token = $_COOKIE['remember_me'];
@@ -17,7 +21,7 @@ if (!isset($_SESSION['user_id']) && isset($_COOKIE['remember_me'])) {
         $hash = $parts[2];
         
         // Verifikasi hash
-        $expected_hash = hash_hmac('sha256', "$role|$user_id", 'your_secret_key_change_this');
+        $expected_hash = hash_hmac('sha256', "$role|$user_id", env('HMAC_SECRET_KEY', 'change_this_secret'));
         
         if ($hash === $expected_hash) {
             // Set session dari cookie
@@ -46,11 +50,12 @@ if (!isset($_SESSION['user_id']) && isset($_COOKIE['remember_me'])) {
     }
 }
 
-// Koneksi database
-$host = 'localhost';
-$username = 'nsaproje_absen';
-$password = 'Lalamongan123';  // Sesuaikan dengan password MySQL Anda
-$database = 'nsaproje_presence';
+
+// Koneksi database (dari file .env)
+$host = env('DB_HOST', 'localhost');
+$username = env('DB_USERNAME', 'root');
+$password = env('DB_PASSWORD', '');
+$database = env('DB_DATABASE', 'presence');
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$database", $username, $password);
