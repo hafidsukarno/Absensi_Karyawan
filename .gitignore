@@ -1,0 +1,30 @@
+# Error logs
+error_log
+*/error_log
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# QR Codes (generated)
+qr-codes/*
+!qr-codes/.gitkeep
+
+# Backup files
+backup/*
+!backup/.gitkeep
+
+# Cache
+lib/cache/*
+lib/phpqrcode-master/cache/*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
